@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvell Technology 투자 분석 — 2026년 4월</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --mrvl-blue: #0066FF;
+    --mrvl-blue-dark: #0044CC;
+    --mrvl-blue-glow: rgba(0, 102, 255, 0.35);
+    --accent-green: #00E676;
+    --accent-cyan: #00E5FF;
+    --accent-orange: #FF9100;
+    --accent-yellow: #FFD600;
+    --accent-purple: #B388FF;
+    --accent-magenta: #FF4081;
+    --bg-primary: #060A14;
+    --bg-secondary: #0C1222;
+    --bg-card: rgba(12, 18, 38, 0.75);
+    --bg-card-hover: rgba(18, 28, 55, 0.85);
+    --text-primary: #E8ECF4;
+    --text-secondary: #8A94A8;
+    --text-dim: #556078;
+    --border: rgba(0, 102, 255, 0.12);
+    --border-hover: rgba(0, 102, 255, 0.35);
+    --glass: rgba(255, 255, 255, 0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── Animated BG ── */
+  .bg-animation {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .bg-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(130px); opacity: 0.25;
+    animation: orbFloat 22s ease-in-out infinite;
+  }
+  .bg-orb:nth-child(1) {
+    width: 650px; height: 650px;
+    background: #0044CC; top: -250px; left: -150px;
+  }
+  .bg-orb:nth-child(2) {
+    width: 500px; height: 500px;
+    background: #1a0040; bottom: -200px; right: -100px;
+    animation-delay: -8s;
+  }
+  .bg-orb:nth-child(3) {
+    width: 450px; height: 450px;
+    background: #002266; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -15s; opacity: 0.15;
+  }
+  .bg-grid {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(0,102,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,102,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0; pointer-events: none;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(70px, -50px) scale(1.08); }
+    50% { transform: translate(-50px, 70px) scale(0.92); }
+    75% { transform: translate(50px, 30px) scale(1.04); }
+  }
+
+  /* ── Layout ── */
+  .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; text-align: center; padding: 80px 0;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 22px; background: rgba(0,102,255,0.1);
+    border: 1px solid rgba(0,102,255,0.3); border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500; color: var(--mrvl-blue);
+    margin-bottom: 32px; animation: fadeInUp 0.8s ease;
+  }
+  .hero-badge .pulse {
+    width: 8px; height: 8px; background: var(--mrvl-blue);
+    border-radius: 50%; animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 900;
+    letter-spacing: -2px; line-height: 1.05; margin-bottom: 24px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .hero h1 .brand {
+    background: linear-gradient(135deg, var(--mrvl-blue), #66AAFF, var(--mrvl-blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.25rem; color: var(--text-secondary); max-width: 720px;
+    margin: 0 auto 48px; animation: fadeInUp 0.8s ease 0.4s both;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 14px; max-width: 850px; margin: 0 auto;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+  .hero-stat {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; backdrop-filter: blur(20px);
+    transition: all 0.3s;
+  }
+  .hero-stat:hover {
+    border-color: var(--border-hover); transform: translateY(-4px);
+    box-shadow: 0 8px 32px var(--mrvl-blue-glow);
+  }
+  .hero-stat .label {
+    font-size: 0.72rem; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
+  }
+  .hero-stat .value {
+    font-size: 1.4rem; font-weight: 800; font-family: 'JetBrains Mono', monospace;
+  }
+  .v-blue { color: var(--mrvl-blue); }
+  .v-green { color: var(--accent-green); }
+  .v-cyan { color: var(--accent-cyan); }
+  .v-orange { color: var(--accent-orange); }
+  .v-purple { color: var(--accent-purple); }
+
+  /* ── Sections ── */
+  section {
+    padding: 100px 0; opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  section.visible { opacity: 1; transform: translateY(0); }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    color: var(--mrvl-blue); letter-spacing: 3px; margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800;
+    letter-spacing: -1px; margin-bottom: 14px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--text-secondary);
+    max-width: 620px; margin: 0 auto;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 30px; backdrop-filter: blur(20px);
+    transition: all 0.3s;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 40px rgba(0,102,255,0.08);
+  }
+
+  /* ── Overview Grid ── */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+  }
+  .overview-card { position: relative; overflow: hidden; }
+  .overview-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--mrvl-blue), transparent);
+  }
+  .overview-card .icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 18px;
+  }
+  .overview-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .overview-card p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
+  .deal-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; background: rgba(0,102,255,0.1);
+    border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem; font-weight: 600; color: var(--mrvl-blue); margin-top: 12px;
+  }
+
+  /* ── Revenue ── */
+  .revenue-chart { max-width: 720px; margin: 0 auto 48px; }
+  .rev-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .rev-label {
+    width: 180px; flex-shrink: 0; font-size: 0.88rem;
+    color: var(--text-secondary); text-align: right;
+  }
+  .rev-track {
+    flex: 1; height: 36px; background: rgba(255,255,255,0.04);
+    border-radius: 8px; overflow: hidden;
+  }
+  .rev-fill {
+    height: 100%; border-radius: 8px; display: flex; align-items: center;
+    padding-left: 12px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; font-weight: 600; color: white;
+    width: 0; transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .rev-fill.dc { background: linear-gradient(90deg, var(--mrvl-blue), #66AAFF); }
+  .rev-fill.other { background: linear-gradient(90deg, var(--accent-purple), #CE93D8); }
+  .rev-growth { margin-left: auto; padding-right: 12px; font-size: 0.72rem; opacity: 0.8; }
+
+  /* ── Year-over-Year Financial Cards ── */
+  .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .fin-year {
+    padding: 30px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; text-align: center; transition: all 0.3s;
+  }
+  .fin-year.highlight {
+    border-color: var(--mrvl-blue);
+    box-shadow: 0 0 30px var(--mrvl-blue-glow);
+  }
+  .fin-year .year {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+    color: var(--text-dim); margin-bottom: 20px;
+  }
+  .fin-year.highlight .year { color: var(--mrvl-blue); }
+  .fin-metric { margin-bottom: 18px; }
+  .fin-metric .fm-label {
+    font-size: 0.72rem; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px;
+  }
+  .fin-metric .fm-value {
+    font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 700;
+  }
+  .fm-change { font-size: 0.72rem; margin-top: 2px; }
+  .fm-change.up { color: var(--accent-green); }
+  .fm-change.down { color: var(--accent-magenta); }
+
+  /* ── Product Timeline ── */
+  .prod-timeline { position: relative; max-width: 880px; margin: 0 auto; }
+  .prod-timeline::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--mrvl-blue), transparent);
+    transform: translateX(-50%);
+  }
+  .prod-item { display: flex; align-items: center; margin-bottom: 28px; position: relative; }
+  .prod-item:nth-child(odd) { flex-direction: row; }
+  .prod-item:nth-child(even) { flex-direction: row-reverse; }
+  .prod-content {
+    width: 43%; padding: 22px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 16px;
+    backdrop-filter: blur(20px); transition: all 0.3s;
+  }
+  .prod-content:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 4px 24px var(--mrvl-blue-glow);
+  }
+  .prod-dot {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; background: var(--mrvl-blue);
+    border-radius: 50%; border: 3px solid var(--bg-primary); z-index: 2;
+  }
+  .prod-name { font-size: 1.1rem; font-weight: 800; color: var(--mrvl-blue); margin-bottom: 6px; }
+  .prod-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+  .prod-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .prod-tag {
+    padding: 3px 10px; background: rgba(0,102,255,0.08);
+    border: 1px solid rgba(0,102,255,0.15); border-radius: 6px;
+    font-size: 0.72rem; font-family: 'JetBrains Mono', monospace;
+    color: var(--text-secondary);
+  }
+
+  /* ── Comparison Table ── */
+  .compare-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    border-radius: 16px; overflow: hidden;
+    background: var(--bg-card); border: 1px solid var(--border);
+  }
+  .compare-table th {
+    padding: 14px 18px; text-align: left; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--text-dim); background: rgba(0,102,255,0.05);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table th.mrvl-col { color: var(--mrvl-blue); font-weight: 700; }
+  .compare-table td {
+    padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.88rem; color: var(--text-secondary);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { color: var(--text-dim); font-weight: 500; }
+  .compare-table .mrvl-val { color: var(--mrvl-blue); font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+  .compare-table .avgo-val { color: var(--accent-magenta); font-family: 'JetBrains Mono', monospace; }
+  .compare-table .highlight { color: var(--accent-green); font-weight: 600; }
+  .compare-table .dim { color: var(--text-dim); }
+
+  /* ── Advantage Cards ── */
+  .adv-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px; margin-top: 44px;
+  }
+  .adv-card {
+    padding: 26px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; border-left: 3px solid var(--mrvl-blue); transition: all 0.3s;
+  }
+  .adv-card:hover { transform: translateX(4px); border-color: var(--border-hover); }
+  .adv-card .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--mrvl-blue); margin-bottom: 6px;
+  }
+  .adv-card h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 7px; }
+  .adv-card p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── Customer Map ── */
+  .customer-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px; margin-top: 40px;
+  }
+  .customer-card {
+    padding: 24px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; text-align: center; transition: all 0.3s;
+  }
+  .customer-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+  .customer-card .cust-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+  .customer-card .cust-chip {
+    font-size: 0.85rem; color: var(--mrvl-blue); font-weight: 600; margin-bottom: 6px;
+  }
+  .customer-card .cust-status { font-size: 0.78rem; color: var(--text-dim); }
+  .cust-amazon { color: var(--accent-orange); }
+  .cust-google { color: var(--accent-green); }
+  .cust-msft { color: var(--accent-cyan); }
+  .cust-meta { color: var(--accent-purple); }
+
+  /* ── NVIDIA Partnership ── */
+  .nvidia-box {
+    max-width: 800px; margin: 48px auto 0; padding: 36px;
+    background: linear-gradient(135deg, rgba(0,102,255,0.08), rgba(118,185,0,0.06));
+    border: 1px solid rgba(0,102,255,0.25); border-radius: 20px;
+    text-align: center;
+  }
+  .nvidia-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; }
+  .nvidia-box .nvidia-amount {
+    font-family: 'JetBrains Mono', monospace; font-size: 2.5rem;
+    font-weight: 900; color: var(--accent-green); margin-bottom: 12px;
+  }
+  .nvidia-box p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+  .nvidia-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+  .nvidia-tag {
+    padding: 6px 16px; background: rgba(0,102,255,0.1);
+    border: 1px solid rgba(0,102,255,0.2); border-radius: 8px;
+    font-size: 0.8rem; font-weight: 600; color: var(--mrvl-blue);
+  }
+
+  /* ── Perf Cards ── */
+  .perf-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px; max-width: 900px; margin: 0 auto;
+  }
+  .perf-card {
+    text-align: center; padding: 28px 18px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 16px;
+    position: relative; overflow: hidden;
+  }
+  .perf-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+  .perf-card:nth-child(1)::after { background: var(--mrvl-blue); }
+  .perf-card:nth-child(2)::after { background: var(--accent-green); }
+  .perf-card:nth-child(3)::after { background: var(--accent-cyan); }
+  .perf-card:nth-child(4)::after { background: var(--accent-orange); }
+  .perf-value {
+    font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 800; margin-bottom: 6px;
+  }
+  .perf-card:nth-child(1) .perf-value { color: var(--mrvl-blue); }
+  .perf-card:nth-child(2) .perf-value { color: var(--accent-green); }
+  .perf-card:nth-child(3) .perf-value { color: var(--accent-cyan); }
+  .perf-card:nth-child(4) .perf-value { color: var(--accent-orange); }
+  .perf-label { font-size: 0.82rem; color: var(--text-secondary); }
+  .perf-sub { font-size: 0.68rem; color: var(--text-dim); margin-top: 3px; }
+
+  /* ── Valuation ── */
+  .val-compare {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px;
+  }
+  .val-card {
+    padding: 26px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; text-align: center;
+  }
+  .val-card.mrvl-card {
+    border-color: var(--mrvl-blue);
+    box-shadow: 0 0 20px var(--mrvl-blue-glow);
+  }
+  .val-card .company { font-size: 1.1rem; font-weight: 700; margin-bottom: 18px; }
+  .val-card.mrvl-card .company { color: var(--mrvl-blue); }
+  .val-row {
+    display: flex; justify-content: space-between; padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.83rem;
+  }
+  .val-row:last-child { border-bottom: none; }
+  .val-row .vr-label { color: var(--text-dim); }
+  .val-row .vr-value { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+  /* ── Scenarios ── */
+  .scenario-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 22px; max-width: 900px; margin: 0 auto;
+  }
+  .scenario-card {
+    padding: 30px 22px; border-radius: 20px; text-align: center;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .scenario-card.bull {
+    background: linear-gradient(135deg, rgba(0,230,118,0.07), rgba(0,230,118,0.02));
+    border: 1px solid rgba(0,230,118,0.2);
+  }
+  .scenario-card.base {
+    background: linear-gradient(135deg, rgba(0,229,255,0.07), rgba(0,229,255,0.02));
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+  .scenario-card.bear {
+    background: linear-gradient(135deg, rgba(255,64,129,0.07), rgba(255,64,129,0.02));
+    border: 1px solid rgba(255,64,129,0.2);
+  }
+  .scenario-card:hover { transform: translateY(-6px); }
+  .scenario-emoji { font-size: 2.3rem; margin-bottom: 14px; }
+  .scenario-label {
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 10px; font-weight: 600;
+  }
+  .scenario-card.bull .scenario-label { color: var(--accent-green); }
+  .scenario-card.base .scenario-label { color: var(--accent-cyan); }
+  .scenario-card.bear .scenario-label { color: var(--accent-magenta); }
+  .scenario-price {
+    font-family: 'JetBrains Mono', monospace; font-size: 2rem;
+    font-weight: 800; margin-bottom: 6px;
+  }
+  .scenario-card.bull .scenario-price { color: var(--accent-green); }
+  .scenario-card.base .scenario-price { color: var(--accent-cyan); }
+  .scenario-card.bear .scenario-price { color: var(--accent-magenta); }
+  .scenario-return { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px; }
+  .scenario-sim {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;
+    font-weight: 600; padding: 7px 14px; border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── TAM Visual ── */
+  .tam-visual {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 40px; margin: 44px auto; max-width: 550px; height: 260px;
+  }
+  .tam-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tam-bar {
+    width: 90px; border-radius: 12px 12px 0 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; font-weight: 700; color: white;
+    height: 0; transition: height 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .tam-bar.t1 { background: linear-gradient(180deg, rgba(0,102,255,0.5), rgba(0,102,255,0.15)); }
+  .tam-bar.t2 { background: linear-gradient(180deg, rgba(0,102,255,0.8), rgba(0,102,255,0.3)); }
+  .tam-bar.t3 { background: linear-gradient(180deg, #66AAFF, var(--mrvl-blue)); }
+  .tam-year {
+    font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Catalysts ── */
+  .catalyst-list { max-width: 800px; margin: 0 auto; }
+  .catalyst-item {
+    display: flex; align-items: flex-start; gap: 18px; padding: 22px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; margin-bottom: 14px; transition: all 0.3s; cursor: default;
+  }
+  .catalyst-item:hover { border-color: var(--border-hover); transform: translateX(8px); }
+  .catalyst-num {
+    width: 38px; height: 38px; min-width: 38px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--mrvl-blue), var(--mrvl-blue-dark));
+    border-radius: 12px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; font-weight: 700; color: white;
+  }
+  .catalyst-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+  .catalyst-text p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ── Risks ── */
+  .risk-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;
+  }
+  .risk-item {
+    display: flex; align-items: flex-start; gap: 14px; padding: 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .risk-level {
+    width: 10px; height: 10px; min-width: 10px;
+    border-radius: 50%; margin-top: 5px;
+  }
+  .risk-level.high { background: var(--accent-magenta); box-shadow: 0 0 10px rgba(255,64,129,0.4); }
+  .risk-level.medium { background: var(--accent-orange); box-shadow: 0 0 10px rgba(255,145,0,0.4); }
+  .risk-level.low { background: var(--accent-green); box-shadow: 0 0 10px rgba(0,230,118,0.4); }
+  .risk-text h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
+  .risk-text p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ── Verdict ── */
+  .verdict-section { text-align: center; padding: 120px 0; }
+  .verdict-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 36px;
+    background: linear-gradient(135deg, rgba(0,102,255,0.15), rgba(0,102,255,0.05));
+    border: 2px solid var(--mrvl-blue); border-radius: 100px;
+    font-size: 1.35rem; font-weight: 800; color: var(--mrvl-blue);
+    margin-bottom: 40px; animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px var(--mrvl-blue-glow); }
+    50% { box-shadow: 0 0 40px var(--mrvl-blue-glow), 0 0 60px rgba(0,102,255,0.15); }
+  }
+  .verdict-points { max-width: 700px; margin: 0 auto; text-align: left; }
+  .verdict-point {
+    display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px;
+    padding: 14px 22px; background: var(--bg-card); border-radius: 12px;
+    border-left: 3px solid var(--mrvl-blue);
+  }
+  .verdict-point .vp-icon { font-size: 1.15rem; min-width: 22px; text-align: center; }
+  .verdict-point p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
+  .verdict-point strong { color: var(--text-primary); }
+  .verdict-closing {
+    margin-top: 44px; font-size: 1.05rem; color: var(--text-secondary);
+    max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.8;
+  }
+
+  /* ── Stock Journey ── */
+  .stock-perf {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px; max-width: 800px; margin: 0 auto;
+  }
+  .stock-card {
+    text-align: center; padding: 22px 16px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 14px;
+  }
+  .stock-card .sc-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .stock-card .sc-value { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; font-weight: 700; }
+
+  /* ── Sources ── */
+  .sources {
+    text-align: center; padding: 48px 0;
+    border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.78rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.3rem; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .prod-timeline::before { left: 20px; }
+    .prod-item, .prod-item:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 44px; }
+    .prod-content { width: 100%; }
+    .prod-dot { left: 20px; }
+    .fin-grid { grid-template-columns: 1fr; }
+    .val-compare { grid-template-columns: 1fr; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 0.78rem; }
+    .compare-table th, .compare-table td { padding: 10px 12px; }
+    .tam-visual { gap: 24px; }
+    .tam-bar { width: 65px; }
+    .nvidia-box { padding: 24px; }
+    .nvidia-box .nvidia-amount { font-size: 1.8rem; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-animation">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+</div>
+<div class="bg-grid"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      NASDAQ: MRVL &nbsp;|&nbsp; 2026년 4월 26일 기준
+    </div>
+    <h1><span class="brand">Marvell</span><br>Technology</h1>
+    <p class="hero-sub">AI 커스텀 실리콘 #2, NVIDIA가 $2B 투자한 기업.<br>데이터센터 인프라의 숨은 강자.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="label">현재가</div>
+        <div class="value v-blue">$164</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">시가총액</div>
+        <div class="value v-cyan">$145B</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">FY2026 매출</div>
+        <div class="value v-green">$8.2B</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">YoY 성장</div>
+        <div class="value v-orange">+42%</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">1년 수익률</div>
+        <div class="value v-purple">+168%</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ 1. COMPANY OVERVIEW ═══════════════ -->
+<section id="overview">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">01 — COMPANY OVERVIEW</div>
+      <h2 class="section-title">한눈에 보는 Marvell</h2>
+      <p class="section-subtitle">1995년 설립, 데이터 인프라 반도체의 전문가</p>
+    </div>
+    <div class="overview-grid">
+      <div class="card overview-card">
+        <div class="icon" style="background:rgba(0,102,255,0.1);">🏢</div>
+        <h3>Fabless 반도체 리더</h3>
+        <p>자체 공장 없이 설계에 집중하는 팹리스 모델. CEO Matt Murphy(2016~)가 데이터센터 중심으로 사업 재편, AI 시대 최대 수혜주로 부상.</p>
+        <div class="deal-tag">설립: 1995 | 본사: 산타클라라</div>
+      </div>
+      <div class="card overview-card">
+        <div class="icon" style="background:rgba(0,229,255,0.1);">🤖</div>
+        <h3>AI 커스텀 실리콘 #2</h3>
+        <p>Broadcom에 이어 세계 2위 커스텀 AI ASIC 제공업체. Amazon, Google, Microsoft, Meta 등 4대 하이퍼스케일러 모두 고객.</p>
+        <div class="deal-tag">18개 클라우드 디자인 윈 확보</div>
+      </div>
+      <div class="card overview-card">
+        <div class="icon" style="background:rgba(0,230,118,0.1);">💰</div>
+        <h3>NVIDIA $2B 전략적 투자</h3>
+        <p>2026년 3월 NVIDIA가 $2B 투자 (지분 ~2.5%). NVLink Fusion 파트너십으로 GPU+ASIC 하이브리드 생태계 구축.</p>
+        <div class="deal-tag">주가 발표 당일 +13%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 2. FINANCIALS ═══════════════ -->
+<section id="financials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">02 — FINANCIALS</div>
+      <h2 class="section-title">재무 데이터</h2>
+      <p class="section-subtitle">FY2026 사상 최대 실적, 매출 +42% 성장</p>
+    </div>
+
+    <div class="perf-grid" style="margin-bottom:56px;">
+      <div class="perf-card">
+        <div class="perf-value">$8.2B</div>
+        <div class="perf-label">FY2026 매출</div>
+        <div class="perf-sub">사상 최고 기록</div>
+      </div>
+      <div class="perf-card">
+        <div class="perf-value">+42%</div>
+        <div class="perf-label">매출 성장 (YoY)</div>
+        <div class="perf-sub">FY2025 $5.77B → FY2026 $8.2B</div>
+      </div>
+      <div class="perf-card">
+        <div class="perf-value">$2.84</div>
+        <div class="perf-label">Non-GAAP EPS</div>
+        <div class="perf-sub">+81% YoY</div>
+      </div>
+      <div class="perf-card">
+        <div class="perf-value">59.5%</div>
+        <div class="perf-label">매출총이익률</div>
+        <div class="perf-sub">Non-GAAP 기준</div>
+      </div>
+    </div>
+
+    <div class="fin-grid">
+      <div class="fin-year">
+        <div class="year">FY2025</div>
+        <div class="fin-metric">
+          <div class="fm-label">매출</div>
+          <div class="fm-value">$5.77B</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fm-label">GAAP EPS</div>
+          <div class="fm-value">-$1.02</div>
+          <div class="fm-change down">적자</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fm-label">Non-GAAP EPS</div>
+          <div class="fm-value">$1.57</div>
+        </div>
+      </div>
+      <div class="fin-year highlight">
+        <div class="year">FY2026 (최신)</div>
+        <div class="fin-metric">
+          <div class="fm-label">매출</div>
+          <div class="fm-value" style="color:var(--accent-green);">$8.195B</div>
+          <div class="fm-change up">+42%</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fm-label">GAAP EPS</div>
+          <div class="fm-value" style="color:var(--accent-green);">$3.07</div>
+          <div class="fm-change up">적자 → 흑자 전환</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fm-label">Non-GAAP EPS</div>
+          <div class="fm-value" style="color:var(--accent-green);">$2.84</div>
+          <div class="fm-change up">+81%</div>
+        </div>
+      </div>
+      <div class="fin-year">
+        <div class="year">FY2027 가이던스</div>
+        <div class="fin-metric">
+          <div class="fm-label">매출 전망</div>
+          <div class="fm-value" style="color:var(--accent-cyan);">~$11B</div>
+          <div class="fm-change up">+30%+ 성장</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fm-label">Q1 가이던스</div>
+          <div class="fm-value" style="color:var(--accent-cyan);">$2.4B</div>
+          <div class="fm-change up">+8% QoQ</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fm-label">Q4 전망</div>
+          <div class="fm-value" style="color:var(--accent-cyan);">>$3B</div>
+          <div class="fm-change up">분기 성장 가속</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="text-align:center; margin-top:56px; margin-bottom:24px; font-size:1.1rem; color:var(--text-secondary);">사업부문별 매출 (FY2026)</h3>
+    <div class="revenue-chart" id="revenueChart">
+      <div class="rev-row">
+        <div class="rev-label">데이터센터<br><small style="color:var(--text-dim)">ASIC + 옵틱스 + 네트워킹</small></div>
+        <div class="rev-track">
+          <div class="rev-fill dc" data-width="74%">$6.1B<span class="rev-growth">+46% | 매출 74%</span></div>
+        </div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">통신 & 기타<br><small style="color:var(--text-dim)">엔터프라이즈 + 캐리어</small></div>
+        <div class="rev-track">
+          <div class="rev-fill other" data-width="26%">$2.1B<span class="rev-growth">+26% | 매출 26%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 3. AI STRATEGY ═══════════════ -->
+<section id="ai-strategy">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">03 — AI CUSTOM SILICON</div>
+      <h2 class="section-title">AI 커스텀 칩 전략</h2>
+      <p class="section-subtitle">하이퍼스케일러 맞춤형 ASIC — NVIDIA도 투자한 이유</p>
+    </div>
+
+    <div class="customer-grid">
+      <div class="customer-card">
+        <div class="cust-name cust-amazon">Amazon</div>
+        <div class="cust-chip">Trainium 2 AI 프로세서</div>
+        <div class="cust-status">양산 출하 중 | 5년 공급 계약</div>
+      </div>
+      <div class="customer-card">
+        <div class="cust-name cust-google">Google</div>
+        <div class="cust-chip">2개 신규 AI 칩 협상 중</div>
+        <div class="cust-status">메모리 처리 유닛 + 추론 TPU</div>
+      </div>
+      <div class="customer-card">
+        <div class="cust-name cust-msft">Microsoft</div>
+        <div class="cust-chip">Maia AI 가속기</div>
+        <div class="cust-status">활성 프로그램 진행 중</div>
+      </div>
+      <div class="customer-card">
+        <div class="cust-name cust-meta">Meta</div>
+        <div class="cust-chip">데이터 처리 유닛 (DPU)</div>
+        <div class="cust-status">활성 프로그램 진행 중</div>
+      </div>
+    </div>
+
+    <!-- NVIDIA Box -->
+    <div class="nvidia-box">
+      <h3>NVIDIA 전략적 파트너십</h3>
+      <div class="nvidia-amount">$2,000,000,000</div>
+      <p>NVIDIA가 Marvell에 $2B 투자 (지분 ~2.5%), NVLink Fusion 에코시스템의 핵심 파트너로 선정. 커스텀 XPU와 NVIDIA GPU를 하나의 시스템으로 연결하는 하이브리드 아키텍처 구축.</p>
+      <div class="nvidia-tags">
+        <span class="nvidia-tag">NVLink Fusion</span>
+        <span class="nvidia-tag">커스텀 XPU</span>
+        <span class="nvidia-tag">실리콘 포토닉스</span>
+        <span class="nvidia-tag">스케일업 네트워킹</span>
+      </div>
+    </div>
+
+    <!-- TAM -->
+    <h3 style="text-align:center; margin-top:56px; margin-bottom:8px; font-size:1.2rem; font-weight:800;">커스텀 AI 실리콘 TAM</h3>
+    <p style="text-align:center; color:var(--text-secondary); margin-bottom:12px;">데이터센터 전체 TAM: 2028년 $94B</p>
+    <div class="tam-visual" id="tamChart">
+      <div class="tam-wrap">
+        <div class="tam-bar t1" data-height="50">$8B</div>
+        <div class="tam-year">2024</div>
+      </div>
+      <div class="tam-wrap">
+        <div class="tam-bar t2" data-height="140">$41B</div>
+        <div class="tam-year">2028</div>
+      </div>
+      <div class="tam-wrap">
+        <div class="tam-bar t3" data-height="230">$118B</div>
+        <div class="tam-year">2033</div>
+      </div>
+    </div>
+    <p style="text-align:center; color:var(--text-dim); font-size:0.82rem;">커스텀 XPU TAM CAGR: 47% | Marvell 목표 점유율: ~25% (2027)</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 4. PRODUCT PORTFOLIO ═══════════════ -->
+<section id="products">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">04 — PRODUCT PORTFOLIO</div>
+      <h2 class="section-title">핵심 제품 라인업</h2>
+      <p class="section-subtitle">AI 데이터센터의 모든 레이어를 커버</p>
+    </div>
+
+    <div class="prod-timeline">
+      <div class="prod-item">
+        <div class="prod-content">
+          <div class="prod-name">커스텀 AI ASIC (XPU)</div>
+          <div class="prod-desc">하이퍼스케일러 맞춤형 AI 칩 설계. Trainium(AWS), Maia(MSFT), TPU 추론(Google) 등. FY2026 매출 2배 증가.</div>
+          <div class="prod-tags">
+            <span class="prod-tag">18개 디자인 윈</span>
+            <span class="prod-tag">~$1.5B 매출</span>
+          </div>
+        </div>
+        <div class="prod-dot"></div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-content">
+          <div class="prod-name">광학 DSP (Optical)</div>
+          <div class="prod-desc">PAM4 기반 광 인터커넥트 업계 1위. Spica, Nova, Ara(3nm 1.6T), Ara X/T 등. 800G → 1.6T → 3.2T 전환 수혜.</div>
+          <div class="prod-tags">
+            <span class="prod-tag">업계 #1</span>
+            <span class="prod-tag">FY2027 >50% 성장</span>
+          </div>
+        </div>
+        <div class="prod-dot"></div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-content">
+          <div class="prod-name">PAX 네트워킹 스위치</div>
+          <div class="prod-desc">데이터센터 스위칭 패브릭용 차세대 스위치. FY2027 매출 $600M+ 전망.</div>
+          <div class="prod-tags">
+            <span class="prod-tag">차세대 스위치</span>
+            <span class="prod-tag">$600M+ (FY2027)</span>
+          </div>
+        </div>
+        <div class="prod-dot"></div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-content">
+          <div class="prod-name">PCIe 스위치 & 리타이머</div>
+          <div class="prod-desc">업계 최초 260레인 PCIe 6.0 스위치 Structera S 60260. AI 서버 스케일업 인프라 핵심.</div>
+          <div class="prod-tags">
+            <span class="prod-tag">PCIe 6.0</span>
+            <span class="prod-tag">260레인</span>
+            <span class="prod-tag">업계 최초</span>
+          </div>
+        </div>
+        <div class="prod-dot"></div>
+      </div>
+      <div class="prod-item">
+        <div class="prod-content">
+          <div class="prod-name">실리콘 포토닉스 (신규)</div>
+          <div class="prod-desc">2026년 4월 Polariton Technologies 인수. 플라즈모닉스 기반 차세대 광학으로 3.2T+ 대역폭 목표.</div>
+          <div class="prod-tags">
+            <span class="prod-tag">인수 완료</span>
+            <span class="prod-tag">3.2T+</span>
+          </div>
+        </div>
+        <div class="prod-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 5. vs BROADCOM ═══════════════ -->
+<section id="vs-broadcom">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">05 — MARVELL vs BROADCOM</div>
+      <h2 class="section-title">경쟁사 비교: 왜 Marvell인가?</h2>
+      <p class="section-subtitle">커스텀 AI ASIC 시장의 #1 Broadcom에 도전</p>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>지표</th>
+          <th class="mrvl-col">Marvell (MRVL)</th>
+          <th>Broadcom (AVGO)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>시가총액</td>
+          <td class="mrvl-val">~$145B</td>
+          <td class="avgo-val">~$1.1T</td>
+        </tr>
+        <tr>
+          <td>FY 매출</td>
+          <td class="mrvl-val">$8.2B</td>
+          <td class="avgo-val">~$60B+</td>
+        </tr>
+        <tr>
+          <td>매출 성장 (YoY)</td>
+          <td class="mrvl-val highlight">+42%</td>
+          <td class="avgo-val">~+20%</td>
+        </tr>
+        <tr>
+          <td>커스텀 ASIC 점유율</td>
+          <td class="mrvl-val">~25% (2027E)</td>
+          <td class="avgo-val">~60-70%</td>
+        </tr>
+        <tr>
+          <td>주요 ASIC 고객</td>
+          <td class="mrvl-val">Amazon, Microsoft, Meta, Google(신규)</td>
+          <td class="avgo-val">Google(TPU), OpenAI, Meta</td>
+        </tr>
+        <tr>
+          <td>광학 DSP</td>
+          <td class="mrvl-val highlight">업계 #1 (PAM4)</td>
+          <td class="avgo-val dim">경쟁력 있으나 #2</td>
+        </tr>
+        <tr>
+          <td>NVIDIA 관계</td>
+          <td class="mrvl-val highlight">$2B 전략적 투자</td>
+          <td class="avgo-val dim">해당없음</td>
+        </tr>
+        <tr>
+          <td>Forward P/E</td>
+          <td class="mrvl-val">~36-41x</td>
+          <td class="avgo-val">~30x</td>
+        </tr>
+        <tr>
+          <td>EV/EBITDA</td>
+          <td class="mrvl-val highlight">~34x</td>
+          <td class="avgo-val dim">~53x</td>
+        </tr>
+        <tr>
+          <td>접근 방식</td>
+          <td class="mrvl-val">유연한 아라카르트</td>
+          <td class="avgo-val">통합 생태계 (높은 전환비용)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="num">01</div>
+        <h4>더 빠른 성장률</h4>
+        <p>매출 +42% vs Broadcom ~+20%. 작은 규모에서 더 빠르게 성장 — 초기 AI 투자 대상으로 더 높은 레버리지.</p>
+      </div>
+      <div class="adv-card">
+        <div class="num">02</div>
+        <h4>NVIDIA 전략적 파트너</h4>
+        <p>$2B 투자 + NVLink Fusion. Broadcom에는 없는 NVIDIA 생태계 직접 접근. GPU+ASIC 하이브리드 시장 선점.</p>
+      </div>
+      <div class="adv-card">
+        <div class="num">03</div>
+        <h4>광학 인터커넥트 #1</h4>
+        <p>PAM4 광학 DSP 업계 리더. 800G→1.6T→3.2T 전환 사이클에서 가장 큰 수혜. FY2027 >50% 성장 전망.</p>
+      </div>
+      <div class="adv-card">
+        <div class="num">04</div>
+        <h4>밸류에이션 매력</h4>
+        <p>EV/EBITDA 34x vs Broadcom 53x. 더 빠른 성장률에 더 낮은 밸류에이션 — PEG 비율에서 우위.</p>
+      </div>
+      <div class="adv-card">
+        <div class="num">05</div>
+        <h4>Google 파트너십 확대</h4>
+        <p>2026년 4월 Google과 2개 신규 AI 칩 협상. AWS 집중 리스크를 줄이며 고객 다각화 실현.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 6. STOCK PERFORMANCE ═══════════════ -->
+<section id="stock">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">06 — STOCK PERFORMANCE</div>
+      <h2 class="section-title">주가 성과</h2>
+      <p class="section-subtitle">1년 수익률 +168%, 52주 최저 대비 3배</p>
+    </div>
+
+    <div class="stock-perf">
+      <div class="stock-card">
+        <div class="sc-label">현재가</div>
+        <div class="sc-value v-blue">$164</div>
+      </div>
+      <div class="stock-card">
+        <div class="sc-label">52주 최저</div>
+        <div class="sc-value" style="color:var(--accent-magenta);">$53.36</div>
+      </div>
+      <div class="stock-card">
+        <div class="sc-label">52주 최고</div>
+        <div class="sc-value v-green">$167.86</div>
+      </div>
+      <div class="stock-card">
+        <div class="sc-label">YTD 수익률</div>
+        <div class="sc-value v-green">+50%</div>
+      </div>
+      <div class="stock-card">
+        <div class="sc-label">1년 수익률</div>
+        <div class="sc-value v-orange">+168%</div>
+      </div>
+      <div class="stock-card">
+        <div class="sc-label">4월 수익률</div>
+        <div class="sc-value v-purple">+30%</div>
+      </div>
+    </div>
+
+    <div style="max-width:700px; margin:40px auto 0; text-align:center;">
+      <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.8;">
+        <strong style="color:var(--accent-green);">3월 5일</strong>: Q4 실적 발표 후 +20% 급등<br>
+        <strong style="color:var(--accent-cyan);">3월 31일</strong>: NVIDIA $2B 투자 발표 후 +13%<br>
+        <strong style="color:var(--accent-purple);">4월 20일</strong>: Google 커스텀 AI 칩 협상 뉴스로 +6%
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 7. VALUATION ═══════════════ -->
+<section id="valuation">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">07 — VALUATION & SCENARIOS</div>
+      <h2 class="section-title">밸류에이션 & 목표가</h2>
+      <p class="section-subtitle">동종 업계 비교 및 투자 시나리오</p>
+    </div>
+
+    <div class="val-compare">
+      <div class="val-card mrvl-card">
+        <div class="company">Marvell</div>
+        <div class="val-row"><span class="vr-label">시가총액</span><span class="vr-value" style="color:var(--mrvl-blue);">$145B</span></div>
+        <div class="val-row"><span class="vr-label">Trailing P/E</span><span class="vr-value">~57x</span></div>
+        <div class="val-row"><span class="vr-label">Forward P/E</span><span class="vr-value">~36-41x</span></div>
+        <div class="val-row"><span class="vr-label">EV/EBITDA</span><span class="vr-value">~34x</span></div>
+        <div class="val-row"><span class="vr-label">매출 성장</span><span class="vr-value" style="color:var(--accent-green);">+42%</span></div>
+      </div>
+      <div class="val-card">
+        <div class="company" style="color:var(--accent-magenta);">Broadcom</div>
+        <div class="val-row"><span class="vr-label">시가총액</span><span class="vr-value" style="color:var(--accent-magenta);">~$1.1T</span></div>
+        <div class="val-row"><span class="vr-label">Trailing P/E</span><span class="vr-value">~62-79x</span></div>
+        <div class="val-row"><span class="vr-label">Forward P/E</span><span class="vr-value">~30x</span></div>
+        <div class="val-row"><span class="vr-label">EV/EBITDA</span><span class="vr-value">~53x</span></div>
+        <div class="val-row"><span class="vr-label">매출 성장</span><span class="vr-value">~+20%</span></div>
+      </div>
+      <div class="val-card">
+        <div class="company" style="color:var(--accent-cyan);">AMD</div>
+        <div class="val-row"><span class="vr-label">시가총액</span><span class="vr-value" style="color:var(--accent-cyan);">$562B</span></div>
+        <div class="val-row"><span class="vr-label">Trailing P/E</span><span class="vr-value">~114x</span></div>
+        <div class="val-row"><span class="vr-label">Forward P/E</span><span class="vr-value">~38-45x</span></div>
+        <div class="val-row"><span class="vr-label">EV/EBITDA</span><span class="vr-value">~83x</span></div>
+        <div class="val-row"><span class="vr-label">매출 성장</span><span class="vr-value">+34%</span></div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-bottom:36px; color:var(--text-dim); font-size:0.85rem;">
+      애널리스트 컨센서스: <strong style="color:var(--accent-green);">Buy</strong> (78% Buy 이상) | 평균 목표가 $121-$127 | 최고 $170<br>
+      <small>* 현재가 $164는 대부분 목표가를 초과 — 상향 조정 예상</small>
+    </p>
+
+    <h3 style="text-align:center; margin-bottom:28px; font-size:1.15rem;">$10,000 투자 시나리오 (12개월 목표)</h3>
+    <div class="scenario-grid">
+      <div class="scenario-card bull">
+        <div class="scenario-emoji">🚀</div>
+        <div class="scenario-label">Bull Case</div>
+        <div class="scenario-price">$220+</div>
+        <div class="scenario-return">+34% 수익</div>
+        <div class="scenario-sim" style="color:var(--accent-green);">$10,000 → $13,400+</div>
+      </div>
+      <div class="scenario-card base">
+        <div class="scenario-emoji">📊</div>
+        <div class="scenario-label">Base Case</div>
+        <div class="scenario-price">$185</div>
+        <div class="scenario-return">+13% 수익</div>
+        <div class="scenario-sim" style="color:var(--accent-cyan);">$10,000 → $11,300</div>
+      </div>
+      <div class="scenario-card bear">
+        <div class="scenario-emoji">📉</div>
+        <div class="scenario-label">Bear Case</div>
+        <div class="scenario-price">$110</div>
+        <div class="scenario-return">-33% 손실</div>
+        <div class="scenario-sim" style="color:var(--accent-magenta);">$10,000 → $6,700</div>
+      </div>
+    </div>
+
+    <div style="max-width:700px; margin:32px auto 0; padding:24px; background:var(--bg-card); border:1px solid var(--border); border-radius:14px;">
+      <p style="color:var(--text-secondary); font-size:0.88rem; line-height:1.7; text-align:center;">
+        <strong style="color:var(--mrvl-blue);">Bull Case 근거</strong>: Google 딜 확정 + FY2027 $11B+ 달성 + 커스텀 실리콘 점유율 25% 도달<br>
+        <strong style="color:var(--accent-cyan);">Base Case 근거</strong>: FY2027 가이던스 달성, 현재 성장 궤적 유지<br>
+        <strong style="color:var(--accent-magenta);">Bear Case 근거</strong>: AWS 집중도 리스크 현실화, ASIC 경쟁 심화, AI 투자 사이클 둔화
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 8. CATALYSTS ═══════════════ -->
+<section id="catalysts">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">08 — GROWTH CATALYSTS</div>
+      <h2 class="section-title">성장 촉매제</h2>
+      <p class="section-subtitle">Marvell을 끌어올릴 9가지 동력</p>
+    </div>
+    <div class="catalyst-list">
+      <div class="catalyst-item">
+        <div class="catalyst-num">1</div>
+        <div class="catalyst-text">
+          <h4>AI 커스텀 실리콘 폭발적 성장</h4>
+          <p>커스텀 XPU TAM $41B(2028), CAGR 47%. Marvell 커스텀 실리콘 매출 2년 내 재차 2배 목표.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">2</div>
+        <div class="catalyst-text">
+          <h4>Google 2개 신규 AI 칩 협상</h4>
+          <p>메모리 처리 유닛 + 추론 TPU. 확정 시 $1B+ 추가 매출 + 고객 다각화 효과.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">3</div>
+        <div class="catalyst-text">
+          <h4>NVIDIA NVLink Fusion 생태계</h4>
+          <p>GPU+ASIC 하이브리드 시장 창출. 다른 ASIC 업체에 없는 독점적 포지션.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">4</div>
+        <div class="catalyst-text">
+          <h4>광학 인터커넥트 슈퍼사이클</h4>
+          <p>800G→1.6T→3.2T 전환. FY2027 광학 매출 >50% YoY 성장 전망. Polariton 인수로 3.2T+ 대비.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">5</div>
+        <div class="catalyst-text">
+          <h4>FY2027 매출 $11B 가이던스</h4>
+          <p>+30%+ 성장, Q4에 $3B 초과 전망. 분기별 성장 가속화 패턴.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">6</div>
+        <div class="catalyst-text">
+          <h4>스위치 매출 급성장</h4>
+          <p>PAX 차세대 스위치 FY2027 $600M+ 전망 (기존 $500M 상향). 데이터센터 네트워킹 확대.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">7</div>
+        <div class="catalyst-text">
+          <h4>PCIe 6.0 신제품 출시</h4>
+          <p>업계 최초 260레인 PCIe 6.0 스위치. AI 서버 스케일업 인프라의 핵심 부품.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">8</div>
+        <div class="catalyst-text">
+          <h4>18개 클라우드 디자인 윈</h4>
+          <p>다수의 파이프라인 프로젝트가 양산 단계로 진입하며 매출 기여 확대.</p>
+        </div>
+      </div>
+      <div class="catalyst-item">
+        <div class="catalyst-num">9</div>
+        <div class="catalyst-text">
+          <h4>사업 포트폴리오 최적화</h4>
+          <p>자동차 이더넷 사업 $2.5B에 Infineon 매각. 데이터센터에 올인하는 전략적 집중.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 9. RISKS ═══════════════ -->
+<section id="risks">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">09 — RISKS</div>
+      <h2 class="section-title">투자 리스크</h2>
+      <p class="section-subtitle">알고 투자해야 하는 위험 요소들</p>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-item">
+        <div class="risk-level high"></div>
+        <div class="risk-text">
+          <h4>고객 집중도 (AWS)</h4>
+          <p>단일 고객(AWS)이 데이터센터 매출의 ~76% 차지. AWS 관계 악화 시 매출 급감 리스크.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-level high"></div>
+        <div class="risk-text">
+          <h4>Trainium 3 설계 일부 상실</h4>
+          <p>Trainium 2 실행력 문제로 Trainium 3 백엔드 설계가 Alchip으로 이동. 경쟁 심화 신호.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-level medium"></div>
+        <div class="risk-text">
+          <h4>Broadcom의 압도적 점유율</h4>
+          <p>커스텀 ASIC 시장 60-70% 장악. Google TPU, OpenAI 등 핵심 고객 확보. 시장 점유 확대에 한계 가능.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-level medium"></div>
+        <div class="risk-text">
+          <h4>밸류에이션 프리미엄</h4>
+          <p>$164는 대부분 애널리스트 목표가($121-$127)를 초과. Trailing P/E ~57x로 실적 미스 시 급락 가능.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-level medium"></div>
+        <div class="risk-text">
+          <h4>하이퍼스케일러 내재화</h4>
+          <p>클라우드 기업들이 자체 칩 설계 역량 강화. 장기적으로 외주 ASIC 수요 감소 가능성.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-level medium"></div>
+        <div class="risk-text">
+          <h4>반도체 사이클 리스크</h4>
+          <p>AI 투자 사이클 둔화 시 전체 반도체 업종 조정 가능. 경기 민감도 존재.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-level low"></div>
+        <div class="risk-text">
+          <h4>공급망 리스크</h4>
+          <p>팹리스 모델로 TSMC 의존. 대만 지정학적 리스크 + 공급 병목 가능성.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 10. VERDICT ═══════════════ -->
+<section id="verdict" class="verdict-section">
+  <div class="container">
+    <div class="section-number" style="margin-bottom:24px;">10 — FINAL VERDICT</div>
+    <div class="verdict-badge">BUY — AI 인프라의 숨은 보석</div>
+
+    <div class="verdict-points">
+      <div class="verdict-point">
+        <div class="vp-icon">🎯</div>
+        <p>Marvell은 <strong>Broadcom에 이은 세계 2위 커스텀 AI ASIC 업체</strong>. Amazon, Google, Microsoft, Meta — 4대 하이퍼스케일러를 모두 고객으로 확보.</p>
+      </div>
+      <div class="verdict-point">
+        <div class="vp-icon">💎</div>
+        <p>NVIDIA가 <strong>$2B을 직접 투자</strong>한 유일한 반도체 파트너. NVLink Fusion으로 GPU+ASIC 하이브리드 시장의 독점적 위치 확보.</p>
+      </div>
+      <div class="verdict-point">
+        <div class="vp-icon">📈</div>
+        <p>FY2026 매출 $8.2B <strong>(+42%)</strong>, FY2027 가이던스 $11B <strong>(+30%+)</strong>. 매 분기 성장 가속화 중이며, EPS +81% 폭증.</p>
+      </div>
+      <div class="verdict-point">
+        <div class="vp-icon">🔬</div>
+        <p><strong>광학 인터커넥트 업계 #1</strong>. 800G→1.6T→3.2T 전환 사이클에서 가장 큰 수혜. FY2027 광학 매출 50%+ 성장 예상.</p>
+      </div>
+      <div class="verdict-point">
+        <div class="vp-icon">💰</div>
+        <p>EV/EBITDA <strong>34x로 Broadcom(53x), AMD(83x)보다 저렴</strong>하면서도 가장 빠른 성장률. PEG 관점에서 가장 매력적.</p>
+      </div>
+    </div>
+
+    <p class="verdict-closing">
+      현재 $164는 52주 최고가 근처이지만, Google 신규 딜 확정과 FY2027 실적 반영이 아직 주가에 완전히 반영되지 않았다.<br>
+      커스텀 AI 실리콘 TAM이 $41B(2028) → $118B(2033)으로 급팽창하는 시장에서,<br>
+      <strong style="color:var(--mrvl-blue);">Marvell은 AI 인프라 투자의 가장 높은 레버리지를 제공하는 종목이다.</strong>
+    </p>
+  </div>
+</section>
+
+<div class="sources container">
+  Sources: Marvell IR, Yahoo Finance, CNBC, Motley Fool, Morningstar, MarketBeat, StockAnalysis, GuruFocus, Counterpoint Research, Trefis
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.id === 'financials') {
+          document.querySelectorAll('.rev-fill').forEach((bar, i) => {
+            setTimeout(() => { bar.style.width = bar.dataset.width; }, i * 250);
+          });
+        }
+        if (entry.target.id === 'ai-strategy') {
+          document.querySelectorAll('.tam-bar').forEach((bar, i) => {
+            setTimeout(() => { bar.style.height = bar.dataset.height + 'px'; }, i * 300);
+          });
+        }
+      }
+    });
+  }, { threshold: 0.13 });
+
+  document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+      hero.style.opacity = Math.max(0, 1 - scrolled / 800);
+    }
+  });
+</script>
+
+</body>
+</html>
